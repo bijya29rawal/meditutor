@@ -3,12 +3,14 @@
 --
 -- Note: the signup trigger was fixed afterwards in migration
 -- fix_signup_profile_trigger (on_signup/new_user removed, handle_new_user
--- corrected). The function and trigger sections below reflect the fixed state.
+-- corrected), and store_name_email_on_signup (email column added back,
+-- stored at signup). The function and trigger sections below reflect the fixed state.
 
 -- ===== Tables =====
 
 create table public.profiles (
   id          uuid primary key references auth.users(id) on delete cascade,
+  email       text,
   full_name   text,
   semester    integer default 1 check (semester >= 1 and semester <= 8),
   role        text not null default 'student'
@@ -44,6 +46,8 @@ create table public.pack_progress (
   updated_at   timestamptz not null default now(),
   primary key (user_id, pack_id)
 );
+
+create unique index profiles_email_key on public.profiles (lower(email));
 
 -- ===== Row-level security =====
 
@@ -98,10 +102,10 @@ language plpgsql security definer
 set search_path to 'public'
 as $function$
 begin
-  insert into public.profiles (id, full_name, semester)
-  values (new.id, new.raw_user_meta_data->>'full_name',
+  insert into public.profiles (id, email, full_name, semester)
+  values (new.id, new.email, new.raw_user_meta_data->>'full_name',
           coalesce((new.raw_user_meta_data->>'semester')::int, 1))
-  on conflict (id) do nothing;
+  on conflict (id) do update set email = excluded.email;
   return new;
 end;
 $function$;
