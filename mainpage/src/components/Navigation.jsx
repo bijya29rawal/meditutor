@@ -1,6 +1,6 @@
 import { ArrowNE, StarSparkle } from './Icons.jsx'
 
-export default function Navigation({ onLogin }) {
+export default function Navigation({ user, onLogin, onSignOut }) {
   return (
     <header className="nav">
       <div className="nav-inner">
@@ -11,9 +11,20 @@ export default function Navigation({ onLogin }) {
           <span className="wordmark-text">MediTutor</span>
         </a>
         <nav className="nav-links" aria-label="Primary" />
-        <button type="button" className="login-button" onClick={onLogin} aria-haspopup="dialog">
-          Login <ArrowNE size={13} />
-        </button>
+        {user ? (
+          <div className="nav-account">
+            <span className="nav-user" title={user.email}>
+              {user.email}
+            </span>
+            <button type="button" className="login-button" onClick={onSignOut}>
+              Sign out <ArrowNE size={13} />
+            </button>
+          </div>
+        ) : (
+          <button type="button" className="login-button" onClick={onLogin} aria-haspopup="dialog">
+            Login <ArrowNE size={13} />
+          </button>
+        )}
       </div>
       <div className="nav-divider" />
     </header>
