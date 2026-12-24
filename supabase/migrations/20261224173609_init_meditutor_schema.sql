@@ -100,22 +100,10 @@ language plpgsql security definer
 set search_path to 'public'
 as $function$
 begin
-  insert into public.profiles (id, email, full_name)
-  values (new.id, new.email, new.raw_user_meta_data->>'full_name')
-  on conflict (id) do nothing;
-  return new;
-end;
-$function$;
-
-create or replace function public.new_user()
-returns trigger
-language plpgsql security definer
-set search_path to ''
-as $function$
-begin
   insert into public.profiles (id, full_name, semester)
   values (new.id, new.raw_user_meta_data->>'full_name',
-          coalesce((new.raw_user_meta_data->>'semester')::int, 1));
+          coalesce((new.raw_user_meta_data->>'semester')::int, 1))
+  on conflict (id) do nothing;
   return new;
 end;
 $function$;
@@ -123,10 +111,6 @@ $function$;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
-
-create trigger on_signup
-  after insert on auth.users
-  for each row execute function public.new_user();
 
 -- ===== Seed data =====
 
