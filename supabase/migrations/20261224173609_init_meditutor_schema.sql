@@ -1,11 +1,9 @@
 -- MediTutor schema snapshot, exported from the live Supabase project
 -- (ref pltwsqrmmwehvixubdgd) on 2026-12-24.
 --
--- KNOWN ISSUES:
---   * Two triggers on auth.users both insert into public.profiles for the
---     same new user (on_auth_user_created and on_signup). Signup fails.
---   * handle_new_user() inserts an "email" column that public.profiles does
---     not have.
+-- Note: the signup trigger was fixed afterwards in migration
+-- fix_signup_profile_trigger (on_signup/new_user removed, handle_new_user
+-- corrected). The function and trigger sections below reflect the fixed state.
 
 -- ===== Tables =====
 
