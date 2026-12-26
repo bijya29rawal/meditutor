@@ -8,7 +8,8 @@ accounts, saved packs, and progress tracking.
 ```
 mainpage/          Vite + React app
   src/lib/         Supabase client, auth context, study-pack data hooks
-  src/components/  UI components (LoginModal wired to real Supabase Auth)
+  src/components/  UI components (LoginModal, Dashboard, PackModal)
+  src/dashboard.css After-login dashboard styles
 design/            Figma exports of the original design
 ```
 
@@ -51,6 +52,18 @@ preview hosts.
   `signOut`, `resetPassword`.
 - `src/lib/useStudyPacks.js` — `useStudyPacks()` returns the catalogue, saved
   pack IDs, progress, and `toggleSaved` / `updateProgress` for signed-in users.
+- `src/lib/useProfile.js` — `useProfile(userId)` loads the signed-in user's
+  profile row for the dashboard greeting.
+
+## After-login interface
+
+`src/App.jsx` waits for the saved Supabase session, then renders the logged-out
+landing page (`MainPage`) or the signed-in study desk
+(`src/components/Dashboard.jsx`). The dashboard shows a personalized greeting,
+study summary stats, an "up next" card, and the live pack catalogue with
+search, subject chips, and All / Saved / In progress tabs. Cards support
+saving/unsaving and open `PackModal`, where students choose their current page
+and sync progress to `pack_progress`. Sign out returns to the landing page.
 
 ## Build
 

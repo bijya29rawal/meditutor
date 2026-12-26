@@ -13,10 +13,13 @@ export default function Navigation({ user, onLogin, onSignOut }) {
         <nav className="nav-links" aria-label="Primary" />
         {user ? (
           <div className="nav-account">
+            <span className="nav-avatar" aria-hidden="true">
+              {(user.user_metadata?.full_name || user.email || 'S').trim().charAt(0).toUpperCase()}
+            </span>
             <span className="nav-user" title={user.email}>
               {user.email}
             </span>
-            <button type="button" className="login-button" onClick={onSignOut}>
+            <button type="button" className="nav-signout" onClick={onSignOut}>
               Sign out <ArrowNE size={13} />
             </button>
           </div>
